@@ -1,0 +1,36 @@
+# Language
+language = en
+
+# Cursor
+cursor-style = block
+cursor-style-blink = false
+
+# Font
+font-family = "0xProto Nerd Font Mono"
+font-size = 14
+
+# window
+window-decoration = auto
+window-padding-x = 10
+window-padding-y = 10
+window-padding-balance = true
+background-opacity = 0.90
+background-blur = true
+
+# Themes
+theme = "Cyberpunk Storm"
+
+# notifications
+bell-features = "no-audio, no-system, no-attention, no-title, border"
+
+# shell integrations
+shell-integration = detect
+shell-integration-features = no-cursor
+
+# gtk settings
+gtk-single-instance = true
+gtk-titlebar = false
+
+# performance
+env = COLORTERM=truecolor
+window-vsync = true
