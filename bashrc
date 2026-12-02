@@ -1,3 +1,10 @@
+export ROS_DISTRO=
+
+export FZF_DEFAULT_COMMAND='find . -type f -not -path "*/\.git/*"'
+
+# Clipboard import reminder
+# Install xclip & wl-clipboard (X11 & Wayland system clipboards)
+
 # export nvim
 alias vi="nvim . && clear"
 alias rdis="nvim ${HOME}/.bashrc && clear && source ${HOME}/.bashrc"
@@ -11,6 +18,9 @@ shopt -s histappend
 if [ -f /etc/bash_completion ] && ! shopt -oq posix; then
     . /etc/bash_completion
 fi
+
+# fzf shell integration + completion
+eval "$(fzf --bash)"
 
 # Tailscale aliases
 alias ts="sudo tailscale"
@@ -30,8 +40,15 @@ alias rdcheck='rosdep check --from-paths src --ignore-src'
 # git agent setup
 alias github='ssh -T git@github.com'
 
-# ls aliases
-alias ls='ls --color=auto'
+# ls aliases - using eza instead
+# alias ls='eza -1'
+# alias ll='ls -l'
+# alias lsa='ls -a'  # list all
+# alias lsA='ls -A'  # list almost-all
+# alias lsd='ls -D'  # list only dirs
+# alias lsf='ls -f'  # list only files
+# alias lst='ls -T -L '  # list tree with # of levels
+alias ls='ls -l --color=auto'
 alias ll='ls -alhF'
 alias la='ls -A'
 alias l='ls -CF'
@@ -41,11 +58,10 @@ alias ip='ip --color=auto'
 
 # COLOURS! YAAAY!
 export TERM=xterm-256color
-export VISUAL='vim'
-
-# Obviously.
-#export EDITOR=/usr/bin/vim
-export SYSTEMD_EDITOR=/usr/local/bin/nvim
+# uncomment if using ghostty terminal
+# if [ -n "${GHOSTTY_RESOURCES_DIR}" ]; then
+#     builtin source "${GHOSTTY_RESOURCES_DIR}/shell-integration/bash/ghostty.bash"
+# fi
 
 # Change up a variable number of directories
 # E.g:
@@ -69,40 +85,15 @@ function gitPrompt {
   command -v __git_ps1 > /dev/null && __git_ps1 " [%s]"
 }
 
-# Colours have names too. Stolen from Arch wiki
-txtblk='\[\e[0;30m\]' # Black - Regular
-txtred='\[\e[0;31m\]' # Red
-txtgrn='\[\e[0;32m\]' # Green
-txtylw='\[\e[0;33m\]' # Yellow
-txtblu='\[\e[0;34m\]' # Blue
-txtpur='\[\e[0;35m\]' # Purple
-txtcyn='\[\e[0;36m\]' # Cyan
-txtwht='\[\e[0;37m\]' # White
-bldblk='\[\e[1;30m\]' # Black - Bold
-bldred='\[\e[1;31m\]' # Red
-bldgrn='\[\e[1;32m\]' # Green
-bldylw='\[\e[1;33m\]' # Yellow
-bldblu='\[\e[1;34m\]' # Blue
-bldpur='\[\e[1;35m\]' # Purple
-bldcyn='\[\e[1;36m\]' # Cyan
-bldwht='\[\e[1;37m\]' # White
-unkblk='\[\e[4;30m\]' # Black - Underline
-undred='\[\e[4;31m\]' # Red
-undgrn='\[\e[4;32m\]' # Green
-undylw='\[\e[4;33m\]' # Yellow
-undblu='\[\e[4;34m\]' # Blue
-undpur='\[\e[4;35m\]' # Purple
-undcyn='\[\e[4;36m\]' # Cyan
-undwht='\[\e[4;37m\]' # White
-bakblk='\[\e[40m\]'   # Black - Background
-bakred='\[\e[41m\]'   # Red
-badgrn='\[\e[42m\]'   # Green
-bakylw='\[\e[43m\]'   # Yellow
-bakblu='\[\e[44m\]'   # Blue
-bakpur='\[\e[45m\]'   # Purple
-bakcyn='\[\e[46m\]'   # Cyan
-bakwht='\[\e[47m\]'   # White
-txtrst='\[\e[0m\]'    # Text Reset
+txtrst='\e[0m'
+txtblk='\e[0;30m'
+txtred='\e[0;31m'
+txtgrn='\e[0;32m'
+txtylw='\e[0;33m'
+txtblu='\e[0;34m'
+txtpur='\e[0;35m'
+txtcyn='\e[0;36m'
+txtwht='\e[0;37m'
 
 # Red name for root
 if [ "${UID}" -eq "0" ]; then 
@@ -110,9 +101,15 @@ if [ "${UID}" -eq "0" ]; then
 fi
 
 # Patent Pending Prompt
+ps1=
+if [[ $SSH_CONNECTION ]] ; then
+    ps1+="${txtcyn}\u@\h:"
+fi
+ps1="${txtred}\w${txtylw}\$(gitPrompt) ${txtcyn}> ${txtrst}"
 export PS1=
-export PS1="${txtpur}\u:${txtblu}\W${txtpur}\$(gitPrompt) ${txtgrn}>${txtrst} "
+export PS1=$ps1
 
+# docker
 #export DOCKER_HOST=unix:///run/user/1000/docker.sock
 
 # ---------------------------------------------------------
@@ -156,9 +153,6 @@ elif [[ ! -z "${ROS_DISTRO}" ]]; then
         echo "$id" > /dev/null
     else
         export RMW_IMPLEMENTATION=rmw_zenoh_cpp
-        # export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-        export CYCLONEDDS_URI=
-        # export CYCLONEDDS_URI=file://$HOME/.ros/dds/config.xml
         sudo systemctl start zenohd
         ros2 daemon start
     fi
@@ -173,6 +167,3 @@ source /usr/share/colcon_cd/function/colcon_cd.sh
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-# purge alias
-alias del="rm -rf"
