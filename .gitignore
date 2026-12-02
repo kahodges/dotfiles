@@ -1,1 +1,5 @@
+# nvim files to ignore
 **/nvim/nvim-pack-lock.json
+
+# tmux files/dirs to ignore
+**/tmux/plugins
