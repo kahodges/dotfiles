@@ -1,5 +1,4 @@
 local function gh(repo) return 'https://github.com/' .. repo end
-
 -- [[ Snippet Engine ]]
 
 -- NOTE: You can also specify plugin using a version range for its git tag.
@@ -13,35 +12,48 @@ require('luasnip').setup {}
 vim.pack.add { gh 'rafamadriz/friendly-snippets' }
 require('luasnip.loaders.from_vscode').lazy_load()
 
--- [[ Completion Engine ]]
+-- [[ blink.cmp ]] --
 vim.pack.add { { src = gh 'saghen/blink.cmp', version = vim.version.range '1.*' } }
-require('blink.cmp').setup {
-  keymap = { preset = 'super-tab', },
-  appearance = { nerd_font_variant = 'mono' },
+
+-- blink.cmp config
+local BlinkCmp = require('blink.cmp')
+BlinkCmp.setup({
+  keymap = { preset = 'super-tab' },
   completion = {
-    documentation = { auto_show = false },
     keyword = { range = "prefix" },
-    accept = {
-      auto_brackets = {
-        enabled = true,
-        default_brackets = { "(", ")", "[", "]", "{", "}", "<", ">" },
-        override_brackets_for_filetypes = {},
-        kind_resolution = {
-          enabled = true,
-          blocked_filetypes = { "typescriptreact", "javascriptreact", "vue" },
-        },
-        semantic_token_resolution = {
-          enabled = true,
-          blocked_filetypes = { 'java' },
-          timeout_ms = 400,
+    accept = { auto_brackets = { enabled = false }, },
+    list = { selection = { preselect = false, auto_insert = true } },
+    menu = {
+      auto_show = false,
+      draw = {
+        columns = {
+          { "label", "label_description", gap = 1 },
+          { "kind_icon", "kind" },
         },
       },
     },
+    documentation = { auto_show = false },
+    ghost_text = { enabled = true },
   },
   sources = {
-    default = { 'lsp', 'path', 'snippets', 'buffer' },
+    default = { "lsp", "path", "snippets", "buffer" },
   },
-  snippets = { preset = 'luasnip' },
-  fuzzy = { implementation = 'prefer_rust_with_warning' },
+  snippets = { preset = "luasnip" },
   signature = { enabled = true },
-}
+})
+
+-- require('blink.cmp').setup {
+--   keymap = { preset = 'super-tab', },
+--   appearance = { nerd_font_variant = 'mono' },
+--   completion = {
+--     documentation = { auto_show = false },
+--     keyword = { range = "prefix" },
+--     accept = { auto_brackets = { enabled = true } },
+--   },
+--   sources = {
+--     default = { 'lsp', 'path', 'snippets', 'buffer' },
+--   },
+--   snippets = { preset = 'luasnip' },
+--   fuzzy = { implementation = 'prefer_rust_with_warning' },
+--   signature = { enabled = true },
+-- }
