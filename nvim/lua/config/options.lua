@@ -1,6 +1,6 @@
 -- Netrw configs
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
+-- vim.g.loaded_netrw = 1
+-- vim.g.loaded_netrwPlugin = 1
 
 -- COLORS!!!
 vim.opt.termguicolors = true
@@ -65,7 +65,7 @@ vim.opt.hlsearch = true -- highlight search matches
 vim.opt.incsearch = true -- show matches as you type
 
 vim.schedule(function()
-	vim.opt.clipboard = "unnamedplus"
+	vim.opt.clipboard:append("unnamedplus")
 end)
 
 vim.opt.updatetime = 250 -- decrease update time
@@ -77,5 +77,6 @@ vim.opt.undodir = vim.fn.stdpath("cache") .. "/undo"
 
 vim.opt.splitbelow = true -- split windows below (i.e. help windows)
 vim.opt.splitright = true -- new windows split right
+vim.opt.winborder = 'rounded'  -- rounded windows
 
 vim.opt.confirm = true
